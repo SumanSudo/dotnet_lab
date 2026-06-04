@@ -1,0 +1,98 @@
+﻿@page "/products"
+@rendermode InteractiveServer
+
+@using SmaterShop.Models
+@using SmaterShop.Services
+
+@inject ProductService ProductService
+
+<h3 class="mb-4">Product Management</h3>
+
+<EditForm Model="product" OnValidSubmit="SaveProduct" FormName="product-create">
+
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="mb-3">
+        <label>Product Name</label>
+        <InputText @bind-Value="product.Name" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Description</label>
+        <InputText @bind-Value="product.Description" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Price</label>
+        <InputNumber @bind-Value="product.Price" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Rate</label>
+        <InputNumber @bind-Value="product.Rate" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Save Product
+    </button>
+
+</EditForm>
+
+
+<div class="card p-4 shadow-sm">
+
+    <h4>Product List</h4>
+
+    @if (products.Count == 0)
+    {
+        <p>No products available.</p>
+    }
+    else
+    {
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>SN</th>
+                    <th>Product Name</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in products.Select((value, index) => new { value, index }))
+                {
+                    <tr>
+                        <td>@(item.index + 1)</td>
+                        <td>@item.value.Name</td>
+                        <td>Rs. @item.value.Price</td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+    }
+
+</div>
+
+@code {
+
+    Models.Product product = new();
+
+    List<Models.Product> products = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        products = await ProductService.GetAllProductsAsync();
+    }
+
+    async Task SaveProduct()
+    {
+        await ProductService.AddProductAsync(product);
+
+        products = await ProductService.GetAllProductsAsync();
+
+        product = new();
+    }
+}
