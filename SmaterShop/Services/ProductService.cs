@@ -18,10 +18,23 @@ namespace SmaterShop.Services
             return await _db.Products.ToListAsync();
         }
 
+        public async Task<Product?> GetProductByIdAsync(int id)
+        { 
+            return await _db.Products.FindAsync(id); 
+        }
+
         public async Task AddProductAsync(Product product)
         {
             _db.Products.Add(product);
             await _db.SaveChangesAsync();
         }
+
+        public async Task UpdateProduct(Product product)
+        {
+            _db.Products.Update(product);
+            await _db.SaveChangesAsync();
+        }
+
+
     }
 }
