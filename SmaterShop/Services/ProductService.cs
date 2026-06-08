@@ -29,7 +29,7 @@ namespace SmaterShop.Services
             await _db.SaveChangesAsync();
         }
 
-        public async Task UpdateProduct(Product product)
+        public async Task UpdateProductAsync(Product product)
         {
             _db.Products.Update(product);
             await _db.SaveChangesAsync();
