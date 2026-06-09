@@ -210,5 +210,5 @@ C:\Users\victus\OneDrive\Desktop\5th Sem\DotNet\SmaterShop\SmaterShop\obj\Debug\
 C:\Users\victus\OneDrive\Desktop\5th Sem\DotNet\SmaterShop\SmaterShop\obj\Debug\net10.0\compressed\8cm5u8ze8e-{0}-cj5793hgrt-cj5793hgrt.gz
 C:\Users\victus\OneDrive\Desktop\5th Sem\DotNet\SmaterShop\SmaterShop\obj\Debug\net10.0\compressed\k7tx0i47tn-{0}-snrf4sj8z9-snrf4sj8z9.gz
 C:\Users\victus\OneDrive\Desktop\5th Sem\DotNet\SmaterShop\SmaterShop\obj\Debug\net10.0\compressed\gpec2pc44m-{0}-snrf4sj8z9-snrf4sj8z9.gz
-C:\Users\victus\OneDrive\Desktop\5th Sem\DotNet\SmaterShop\SmaterShop\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
 C:\Users\victus\OneDrive\Desktop\5th Sem\DotNet\SmaterShop\SmaterShop\obj\Debug\net10.0\SmaterShop.sourcelink.json
+C:\Users\victus\OneDrive\Desktop\5th Sem\DotNet\SmaterShop\SmaterShop\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt

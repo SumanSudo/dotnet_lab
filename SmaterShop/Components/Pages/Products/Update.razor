@@ -52,8 +52,6 @@
     private async Task UpdateProduct()
     {
         await ProductService.UpdateProductAsync(product);
-
         Navigation.NavigateTo("/products");
-
     }
 }

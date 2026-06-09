@@ -70,7 +70,7 @@
                         <td>Rs. @item.value.Price</td>
                         <td>
                             <button class="btn btn-sm btn-outline-primary" @onclick="()=> EditProduct(item.value.Id)" >Edit</button>
-                            <button class="btn btn-sm btn-outline-danger">Delete</button>
+                            <button class="btn btn-sm btn-outline-danger" @onclick="()=> DeleteProduct(item.value.Id)">Delete</button>
                         </td>
                     </tr>
                 }
@@ -104,6 +104,12 @@
     void EditProduct(int id)
     {
         Navigation.NavigateTo($"/products/edit/{id}");
+    }
+
+    async Task DeleteProduct(int Id)
+    {
+        await ProductService.DeleteProductAsync(Id);
+        products = await ProductService.GetAllProductsAsync();
     }
 
 }
